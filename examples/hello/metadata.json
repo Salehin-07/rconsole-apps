@@ -1,0 +1,11 @@
+{
+  "name": "hello",
+  "title": "Hello",
+  "version": "0.1.0",
+  "description": "A tiny example: a page with a visit counter and a console command.",
+  "author": "Md Abu Salehin",
+  "icon": "👋",
+  "entry": "main.py",
+  "web": true,
+  "commands": [{"name": "greet", "help": "say hello"}]
+}
