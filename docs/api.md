@@ -126,7 +126,7 @@ A missing file gives 404.
 | --- | --- |
 | `RA_APP_NAME` | App name. |
 | `RA_APP_DATA` | Data folder. |
-| `RA_APP_WORKSPACE` | The folder the file manager shows (Rconsole 1.10.0-alpha1 or newer). Unset on older builds and when run locally, so fall back to `app.data_dir`. |
+| `RA_APP_WORKSPACE` | The folder the file manager shows (Rconsole 1.10.0 or newer). Unset on older builds and when run locally, so fall back to `app.data_dir`. |
 | `RA_APP_PREFIX` | `/<name>` for a web app. |
 | `RA_APP_PORT`, `PORT` | Port to listen on (web apps). |
 | `HOST` | `127.0.0.1` (web apps). |

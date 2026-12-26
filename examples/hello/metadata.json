@@ -1,7 +1,7 @@
 {
   "name": "hello",
   "title": "Hello",
-  "version": "1.0.0-alpha",
+  "version": "1.0.0",
   "description": "A tiny example: a page with a visit counter and a console command.",
   "author": "Md Abu Salehin",
   "icon": "👋",

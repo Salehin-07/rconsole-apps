@@ -18,14 +18,14 @@ Must be at the top level of the repository, as valid JSON.
 | `commands` | `[]` | `["note"]` or `[{"name": "note", "help": "save a note"}]`. |
 | `background` | `false` | A worker with no page. |
 | `requirements` | `[]` | pip packages, installed into the app's own folder on first start. pip options are refused. |
-| `rconsole` | | Oldest Rconsole that can run it, e.g. `"1.10.0-alpha"`. |
+| `rconsole` | | Oldest Rconsole that can run it, e.g. `"1.10.0"`. |
 
 ## Shown in the store (all optional)
 
 | Key | Meaning |
 | --- | --- |
 | `title` | Display name (60 characters). |
-| `version` | Your version, e.g. `1.0.0-alpha`. |
+| `version` | Your version, e.g. `1.0.0`. |
 | `description` | One or two sentences (300 characters). |
 | `author` | Your name. |
 | `icon` | An emoji, used when there is no logo. |
@@ -46,7 +46,7 @@ the store. Other keys are ignored, so you may keep your own.
 {
   "name": "notes",
   "title": "Notes",
-  "version": "1.0.0-alpha",
+  "version": "1.0.0",
   "description": "Short notes from the terminal or the browser.",
   "author": "Your Name",
   "logo_url": "logo.png",

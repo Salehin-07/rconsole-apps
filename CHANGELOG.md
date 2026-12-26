@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0 — 2026-12-26
+
+- First final release, for Rconsole 1.10.0.
+- Apps are removed with `app uninstall` (`--keep-data` keeps `RA_APP_DATA`).
+
 ## 1.0.0-alpha1 — 2026-12-26
 
 - Documents `RA_APP_WORKSPACE`, placeholder fetching and the streaming proxy of Rconsole 1.10.0-alpha1.

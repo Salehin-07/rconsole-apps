@@ -16,7 +16,7 @@ is still installable by `owner/name`. Symbolic links are not allowed, and the do
 app store [word]
 app install owner/name          # --yes for owners the admin does not trust, --public for no login
 app update name
-app remove name                 # --purge also deletes its data
+app uninstall name              # deletes the app and its data; --keep-data keeps the data
 ```
 
 Nothing updates by itself. An update replaces the code and keeps the data.
@@ -31,5 +31,5 @@ Nothing updates by itself. An update replaces the code and keeps the data.
 
 ## Limits
 
-From Rconsole 1.10.0-alpha1: The proxy streams uploads and downloads over 1 MB (responses need a `Content-Length`; rewritten HTML/CSS is still buffered). No WebSockets. It gives up if the app is silent for 120 seconds.
+From Rconsole 1.10.0: The proxy streams uploads and downloads over 1 MB (responses need a `Content-Length`; rewritten HTML/CSS is still buffered). No WebSockets. It gives up if the app is silent for 120 seconds.
 Older builds hold each request and response in memory and time out after 30 seconds, so keep files modest there.
