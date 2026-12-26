@@ -18,7 +18,7 @@ Must be at the top level of the repository, as valid JSON.
 | `commands` | `[]` | `["note"]` or `[{"name": "note", "help": "save a note"}]`. |
 | `background` | `false` | A worker with no page. |
 | `requirements` | `[]` | pip packages, installed into the app's own folder on first start. pip options are refused. |
-| `rconsole` | | Oldest Rconsole that can run it, e.g. `"1.10.0"`. |
+| `rconsole` | | Oldest Rconsole that can run it, e.g. `"1.10.0-alpha"`. |
 
 ## Shown in the store (all optional)
 

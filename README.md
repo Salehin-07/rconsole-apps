@@ -1,6 +1,6 @@
 # rconsole-apps
 
-Build **ra-apps**: apps for [Rconsole](https://github.com/Salehin-07/rconsole-ark) 1.10.0 or newer.
+Build **ra-apps**: apps for [Rconsole](https://github.com/Salehin-07/rconsole-ark) 1.10.0-alpha or newer.
 
 An app can add a web page to your console, new terminal commands, or a job that runs in the background.
 The library uses only the Python standard library, and Rconsole ships it, so people who install your app
