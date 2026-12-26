@@ -59,3 +59,16 @@ the store. Other keys are ignored, so you may keep your own.
   "commands": [{"name": "note", "help": "save a note"}]
 }
 ```
+
+## `files`: what the file manager may open
+
+Your app lives in `/home/apps/<name>/`. By default the Rconsole file manager shows none of it.
+
+| Value | Shared |
+| --- | --- |
+| `false` (default) | nothing |
+| `true` | `data/` |
+| `["data/uploads", "data/notes"]` | exactly these, as paths inside the app's folder |
+
+Keep secrets outside the shared paths. Older Rconsole versions ignore this key. It does not restrict the
+terminal.

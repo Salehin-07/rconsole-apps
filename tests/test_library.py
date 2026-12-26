@@ -85,5 +85,25 @@ class Server(unittest.TestCase):
         self.assertEqual(self.call("GET", "/climb")[0], 404)
 
 
+
+class SharedFiles(unittest.TestCase):
+    def check(self, value):
+        data = {"name": "demo", "web": True}
+        if value is not None:
+            data["files"] = value
+        return validate(data)["files"]
+
+    def test_values(self):
+        self.assertEqual(self.check(None), [])
+        self.assertEqual(self.check(False), [])
+        self.assertEqual(self.check(True), ["data"])
+        self.assertEqual(self.check(["data/a/", "./data/b", "data/a"]), ["data/a", "data/b"])
+
+    def test_bad_values(self):
+        for bad in ("data", [""], ["."], ["/etc"], ["data/../.."], [1], ["a\\b"]):
+            with self.assertRaises(ManifestError, msg=repr(bad)):
+                self.check(bad)
+
+
 if __name__ == "__main__":
     unittest.main()

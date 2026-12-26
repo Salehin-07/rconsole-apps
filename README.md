@@ -6,12 +6,12 @@ An app can add a web page to your console, new terminal commands, or a job that 
 The library uses only the Python standard library, and Rconsole ships it, so people who install your app
 need nothing else.
 
-**Version 1.0.0.** Stable and tested.
+**Version 1.0.1.** Stable and tested.
 
 ## Quick start
 
 ```bash
-pip install git+https://github.com/Salehin-07/rconsole-apps@v1.0.0
+pip install git+https://github.com/Salehin-07/rconsole-apps@v1.0.1
 ra new notes            # creates ra-app-notes/ with metadata.json and main.py
 cd ra-app-notes
 ra check                # checks metadata.json

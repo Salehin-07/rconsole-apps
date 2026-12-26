@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-12-27
+
+### Added
+- `files` in `metadata.json`: `true` shares `data/` with the Rconsole file manager, or list the folders and files to share. Left out, nothing is shared. Needs Rconsole 1.10.1.
+
 ## 1.0.0 — 2026-12-26
 
 - First final release, for Rconsole 1.10.0.
