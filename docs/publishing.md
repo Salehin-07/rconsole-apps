@@ -31,5 +31,5 @@ Nothing updates by itself. An update replaces the code and keeps the data.
 
 ## Limits
 
-On Rconsole builds from `main` after 1.10.0-alpha: The proxy streams uploads and downloads over 1 MB (responses need a `Content-Length`; rewritten HTML/CSS is still buffered). No WebSockets. It gives up if the app is silent for 120 seconds.
+From Rconsole 1.10.0-alpha1: The proxy streams uploads and downloads over 1 MB (responses need a `Content-Length`; rewritten HTML/CSS is still buffered). No WebSockets. It gives up if the app is silent for 120 seconds.
 Older builds hold each request and response in memory and time out after 30 seconds, so keep files modest there.

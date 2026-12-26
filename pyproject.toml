@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rconsole-apps"
-version = "1.0.0-alpha"
+version = "1.0.0-alpha1"
 description = "Build apps (ra-apps) for the Rconsole web console"
 readme = "README.md"
 license = { text = "MIT" }

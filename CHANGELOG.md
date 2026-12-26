@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-alpha1 — 2026-12-26
+
+- Documents `RA_APP_WORKSPACE`, placeholder fetching and the streaming proxy of Rconsole 1.10.0-alpha1.
+- No library code changes.
+
 ## 1.0.0-alpha — 2026-12-26
 
 First release.
