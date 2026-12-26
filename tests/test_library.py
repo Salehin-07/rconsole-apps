@@ -11,12 +11,25 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from rconsole_apps import App, File, ManifestError, validate  # noqa: E402
-from rconsole_apps.manifest import load  # noqa: E402
+from rconsole_apps.manifest import load, logo_src  # noqa: E402
 
 
 class Manifest(unittest.TestCase):
     def test_example_is_valid(self):
         self.assertEqual(load(ROOT / "examples" / "hello", "ra-app-hello")["name"], "hello")
+
+    def test_optional_fields(self):
+        meta = validate({"name": "x", "web": True, "logo_url": "img/logo.png", "creator_link": "https://a.example",
+                         "tags": ["games"], "anything_else": 1})
+        self.assertEqual((meta["logo_url"], meta["creator_link"], meta["docs_link"], meta["tags"]),
+                         ("img/logo.png", "https://a.example", "", ["games"]))
+        self.assertEqual(logo_src("img/a b.png", "o/ra-app-x"),
+                         "https://raw.githubusercontent.com/o/ra-app-x/HEAD/img/a%20b.png")
+        for bad in ({"docs_link": "javascript:alert(1)"}, {"creator_link": 'https://a/"x'},
+                    {"logo_url": "http://a.example/l.png"}, {"logo_url": "../l.png"}, {"logo_url": "run.py"},
+                    {"tags": "games"}):
+            with self.assertRaises(ManifestError, msg=bad):
+                validate({"name": "x", "web": True, **bad})
 
     def test_rejects(self):
         good = {"name": "x", "web": True}

@@ -1,85 +1,60 @@
 # rconsole-apps
 
-Build **ra-apps**: apps for [Rconsole](https://github.com/Salehin-07/rconsole-ark) (1.10.0 or newer).
-Standard library only. Rconsole ships this library, so users of your app install nothing extra.
+Build **ra-apps**: apps for [Rconsole](https://github.com/Salehin-07/rconsole-ark) 1.10.0 or newer.
 
-## Make one
+An app can add a web page to your console, new terminal commands, or a job that runs in the background.
+The library uses only the Python standard library, and Rconsole ships it, so people who install your app
+need nothing else.
+
+**Version 1.0.0-alpha.** It works and is tested; the API may still change before 1.0.0.
+
+## Quick start
 
 ```bash
-pip install git+https://github.com/Salehin-07/rconsole-apps
-ra new notes            # creates ra-app-notes/
+pip install git+https://github.com/Salehin-07/rconsole-apps@v1.0.0-alpha
+ra new notes            # creates ra-app-notes/ with metadata.json and main.py
 cd ra-app-notes
-ra check                # validate metadata.json
+ra check                # checks metadata.json
 python main.py          # http://127.0.0.1:8000/
 ```
 
-Push the folder to a public GitHub repository named `ra-app-notes`. It then appears in the console's
-app store (GitHub search can take a while to list new repositories). Install it directly any time:
+Push the folder to a public GitHub repository called `ra-app-notes` and give it the topic `rconsole-app`
+(that lists it in the app store). Then in Rconsole:
 
 ```bash
 app install your-github-name/notes
-app install /home/rconsole/ra-app-notes    # a local folder, while developing
 ```
 
-## metadata.json (required, at the top level)
-
-| Key | Meaning |
-| --- | --- |
-| `name` | Required. Must match the repository: `ra-app-<name>`. a-z, 0-9, `-`, up to 28. |
-| `entry` | Python file to run. Default `main.py`. |
-| `web` | `true` to serve at `/<name>/`. `{"rewrite": false}` turns off link rewriting. |
-| `commands` | Console commands: `["notes"]` or `[{"name": "notes", "help": "..."}]`. |
-| `background` | `true` for a worker with no page. |
-| `requirements` | pip packages, installed into the app's own folder on first start. |
-| `title`, `version`, `description`, `author`, `icon` | Shown in the store. |
-
-At least one of `web`, `commands` or `background` is needed.
-
-## The library
+## A complete app in a few lines
 
 ```python
-from rconsole_apps import App, File, Response
+from rconsole_apps import App
 
 app = App("notes")
 
 @app.get("/")
 def home(req):
-    return "<form method=post action=add><input name=t></form>"
+    items = "".join(f"<li>{app.escape(n)}</li>" for n in app.load("notes", []))
+    return f"<ul>{items}</ul>"
 
-@app.route("/items/<id>", methods=("GET", "DELETE"))
-def item(req, id):
-    return {"id": id}                       # dict/list -> JSON
+@app.command("note", help="save a note")
+def note(args):
+    with app.lock:
+        app.save("notes", app.load("notes", []) + [" ".join(args)])
+    return "saved"
 
-@app.route("/files/<name>", methods=("PUT",))
-def upload(req, name):
-    req.save_to(app.path("files", name))    # streamed to disk
-
-@app.get("/files/<name>")
-def download(req, name):
-    return File(app.path("files", name))    # Range requests work
-
-@app.command("notes", help="count notes")
-def notes(args):
-    print(len(app.load("notes", [])))
-
-@app.background(every=60)
-def tick():
-    ...
-
-app.static("/assets", "assets")
 app.run()
 ```
 
-- Keep all files in `app.data_dir` (`app.path`, `app.load`, `app.save`). Code is replaced on update; data stays.
-- Use relative links (`href="add"`) or `req.url("add")`, because the app lives under `/<name>/`.
-- Escape user text with `app.escape()`.
-- A non-library app works too: listen on `127.0.0.1:$PORT` and keep files in `$RA_APP_DATA`.
+In the console, `note buy milk` saves a note and `/notes/` shows it.
 
-## Limits and safety
+## Documentation
 
-- **An app is not sandboxed.** It runs on the host with the console's own user. Only admins can install,
-  and they should read the code of anything they don't trust. A web page of an app shares the console's
-  origin, so treat it with the same trust.
-- Web apps need a login unless the admin installs with `--public`.
-- Other users' VMs share the server's network and can reach an app's local port directly.
-- The console proxy has no WebSockets, a 30 s timeout, and holds each request and response in memory.
+| Page | What is in it |
+| --- | --- |
+| [Guide](docs/guide.md) | Build an app step by step: page, form, upload, command, background job. |
+| [API reference](docs/api.md) | Every class, method and argument. |
+| [metadata.json](docs/metadata.md) | Required and optional keys, logo and links. |
+| [Publishing](docs/publishing.md) | The store, installing, updating, safety and limits. |
+
+A working example is in [examples/hello](examples/hello).

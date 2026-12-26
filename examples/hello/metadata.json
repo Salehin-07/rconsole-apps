@@ -1,10 +1,14 @@
 {
   "name": "hello",
   "title": "Hello",
-  "version": "0.1.0",
+  "version": "1.0.0-alpha",
   "description": "A tiny example: a page with a visit counter and a console command.",
   "author": "Md Abu Salehin",
   "icon": "👋",
+  "creator_link": "https://github.com/Salehin-07",
+  "docs_link": "https://github.com/Salehin-07/rconsole-apps#readme",
+  "license": "MIT",
+  "tags": ["example"],
   "entry": "main.py",
   "web": true,
   "commands": [{"name": "greet", "help": "say hello"}]
