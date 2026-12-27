@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-12-27
+
+- `lazy_data` in `metadata.json` (Rconsole 1.10.2).
+
 ## 1.0.1 — 2026-12-27
 
 ### Added

@@ -60,6 +60,11 @@ the store. Other keys are ignored, so you may keep your own.
 }
 ```
 
+## `lazy_data`: large files fetched on demand
+
+Set `"lazy_data": true` only if your app can handle repo-storage placeholders (Rconsole 1.10.2). Otherwise
+your data is always restored in full.
+
 ## `files`: what the file manager may open
 
 Your app lives in `/home/apps/<name>/`. By default the Rconsole file manager shows none of it.
