@@ -62,8 +62,19 @@ the store. Other keys are ignored, so you may keep your own.
 
 ## `lazy_data`: large files fetched on demand
 
-Set `"lazy_data": true` only if your app can handle repo-storage placeholders (Rconsole 1.10.2). Otherwise
-your data is always restored in full.
+With `"lazy_data": true`, large data files stay in repo storage until they are first needed. Without it, your
+data is always restored in full.
+
+Files you send with `File` are fetched automatically:
+
+```python
+@app.route("/video/<name>")
+def video(request, name):
+    return File(app.data_dir / name)
+```
+
+Require `"rconsole": "1.10.3"` for this. If your code reads a data file itself, check `is_placeholder(path)`
+first: it cannot fetch the file, so only use `lazy_data` for files your app serves to the browser.
 
 ## `files`: what the file manager may open
 

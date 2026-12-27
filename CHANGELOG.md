@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 — 2026-12-27
+
+- `File` fetches repo-storage placeholders in the data folder by itself (Rconsole 1.10.2 or later).
+- New `is_placeholder(path)`, for code that reads data files itself.
+
 ## 1.0.2 — 2026-12-27
 
 - `lazy_data` in `metadata.json` (Rconsole 1.10.2).

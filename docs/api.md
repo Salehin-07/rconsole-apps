@@ -109,7 +109,9 @@ return Response(status=303, headers={"Location": req.url("done")})
 
 `File(path, content_type=None, download_as=None)`: send a file. The type is guessed from the name.
 `download_as="report.pdf"` makes the browser save it. `Range` requests work, so video and audio can seek.
-A missing file gives 404.
+A missing file gives 404. A repo-storage placeholder in the data folder is fetched first (see `lazy_data`).
+
+`is_placeholder(path)` tells whether a data file is still in repo storage.
 
 ## HTTPError
 
