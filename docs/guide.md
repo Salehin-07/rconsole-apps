@@ -58,6 +58,16 @@ def download(req, name):
 In the browser: `fetch("files/" + encodeURIComponent(file.name), {method: "PUT", body: file})`.
 `app.path()` refuses names that would leave the data folder.
 
+### Where files are kept
+
+Keep everything in `app.data_dir` (or `app.path(...)`). It survives updates, is backed up, and with repo
+storage on it is also stored in your repository (Rconsole 1.10.2 or later).
+
+- To let users see it in the file manager, set `"files": true` in `metadata.json`.
+- For large files that your app only serves to the browser, set `"lazy_data": true` and
+  `"rconsole": "1.10.3"`. They stay in repo storage until `File(...)` first sends them
+  ([details](metadata.md)). Never use it for a database or anything your code reads itself.
+
 ## 5. Static files
 
 Put HTML, CSS, JavaScript and WebAssembly in a folder of your app and serve it:

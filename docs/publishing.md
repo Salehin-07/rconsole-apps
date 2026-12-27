@@ -21,6 +21,13 @@ app uninstall name              # deletes the app and its data; --keep-data keep
 
 Nothing updates by itself. An update replaces the code and keeps the data.
 
+## Where app data is kept
+
+The data folder is part of backups. With repo storage on (Rconsole 1.10.2 or later) it is stored in the repo
+instead, so the backup limits of 20 MB per file and 40 MB per snapshot no longer apply to it. Without repo
+storage they do, unless the server has a persistent disk. `app uninstall` without `--keep-data` deletes the
+stored copy too.
+
 ## Safety
 
 - **An app is not sandboxed.** It runs on the server as the console's user. Only admins can install apps.
